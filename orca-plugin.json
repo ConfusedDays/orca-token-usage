@@ -1,0 +1,120 @@
+{
+  "manifestVersion": 2,
+  "id": "session-usage",
+  "name": "会话用量",
+  "version": "1.3.0",
+  "description": "本地用量、请求明细、会话状态与授权检索",
+  "engines": {
+    "orca": ">=1.4.306"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "usage",
+        "title": "会话用量",
+        "icon": "gauge",
+        "entry": "src/panel.ts"
+      }
+    ],
+    "events": [
+      {
+        "on": "workspace.changed"
+      },
+      {
+        "on": "agent.status.changed"
+      }
+    ],
+    "commands": [
+      {
+        "id": "sidebar",
+        "title": "会话用量 · 切换右侧栏",
+        "action": "sidebar.right.toggle"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "sidebar",
+        "key": "Mod+Alt+Shift+U"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "tokens",
+        "icon": "gauge",
+        "alignment": "left",
+        "text": "Token —",
+        "command": "sidebar"
+      }
+    ],
+    "settings": [
+      {
+        "key": "language",
+        "title": "外观 · Language",
+        "type": "string",
+        "enum": [
+          "auto",
+          "zh",
+          "en"
+        ],
+        "default": "auto"
+      },
+      {
+        "key": "compact",
+        "title": "外观 · Compact",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "key": "drop",
+        "title": "缓存 · Drop (%)",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100,
+        "default": 30
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "agent:read"
+    },
+    {
+      "kind": "settings:own"
+    }
+  ],
+  "publisher": "confuseddays",
+  "license": "MIT",
+  "repository": "https://github.com/ConfusedDays/orca-token-usage",
+  "homepage": "https://github.com/ConfusedDays/orca-token-usage#readme",
+  "cover": {
+    "path": "images/cover.png",
+    "alt": "Seven days of simulated token usage"
+  },
+  "screenshots": [
+    {
+      "path": "images/overview.png",
+      "alt": "Monthly activity and daily heatmap"
+    },
+    {
+      "path": "images/requests.png",
+      "alt": "requests"
+    },
+    {
+      "path": "images/live.png",
+      "alt": "live"
+    },
+    {
+      "path": "images/settings.png",
+      "alt": "settings"
+    }
+  ]
+}
